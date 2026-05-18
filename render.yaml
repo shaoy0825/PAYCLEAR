@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: payclear2
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: "python3 server.py"
+    healthCheckPath: /baidu/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: BAIDU_OCR_API_KEY
+        sync: false
+      - key: BAIDU_OCR_SECRET_KEY
+        sync: false
